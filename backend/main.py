@@ -8,7 +8,7 @@ from fastapi import FastAPI, UploadFile, File, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
-from .routes import camera_router, operators_router, pipeline_router, project_router
+from .routes import camera_router, operators_router, pipeline_router, project_router, files_router
 
 app = FastAPI(title="VisFlow", version="0.1.0",
               description="可视化图像处理流水线 — 相机采集 / 算子 / ROI / 流程拼接")
@@ -19,6 +19,7 @@ app.include_router(camera_router, prefix="/api")
 app.include_router(operators_router, prefix="/api")
 app.include_router(pipeline_router, prefix="/api")
 app.include_router(project_router, prefix="/api")
+app.include_router(files_router, prefix="/api")
 
 
 @app.get("/api/health")

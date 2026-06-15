@@ -18,6 +18,12 @@ function onConnect(connection: any) {
 
 function onNodeClick(event: any) {
   store.selectedNodeId = event.node.id
+  // 自动预览中间结果
+  if (store.results[event.node.id]) {
+    store.previewImage = store.results[event.node.id].b64
+  } else if (store.inputImageB64) {
+    store.previewSelectedNode()
+  }
 }
 
 function onDrop(event: DragEvent) {

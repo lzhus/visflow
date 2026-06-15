@@ -14,3 +14,4 @@ from . import hough
 from . import features
 from . import enhance
 from . import bg_diff
+from . import logic

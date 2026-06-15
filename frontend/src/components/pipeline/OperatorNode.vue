@@ -3,21 +3,26 @@ import { Handle, Position } from '@vue-flow/core'
 
 interface Props {
   id: string
-  data: { id: string; label: string; operator: string }
   type: string
+  data: { id: string; label?: string; operator?: string }
   selected?: boolean
   connectable?: boolean
   position: { x: number; y: number }
+  dimensions?: { width: number; height: number }
+  dragging?: boolean
+  resizing?: boolean
+  zIndex?: number
+  events?: any
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
 </script>
 
 <template>
   <div class="operator-node">
     <Handle type="target" :position="Position.Top" />
     <div class="node-body">
-      <div class="node-label">{{ data?.label || data?.operator || '' }}</div>
+      <div class="node-label">{{ props.data?.label || props.data?.operator || '' }}</div>
     </div>
     <Handle type="source" :position="Position.Bottom" />
   </div>

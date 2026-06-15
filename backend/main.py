@@ -44,14 +44,7 @@ async def upload_image(file: UploadFile = File(...)):
     return {"image_b64": b64, "width": int(img.shape[1]), "height": int(img.shape[0])}
 
 
-# 挂载前端静态文件
+# 挂载前端静态文件（必须在所有 API 路由之后）
 frontend_dist = os.path.join(os.path.dirname(__file__), "..", "frontend", "dist")
 if os.path.exists(frontend_dist):
-    @app.get("/{full_path:path}")
-    async def serve_frontend(full_path: str):
-        import os as _os
-        path = _os.path.join(frontend_dist, full_path)
-        if _os.path.isfile(path):
-            from fastapi.responses import FileResponse
-            return FileResponse(path)
-        return FileResponse(_os.path.join(frontend_dist, "index.html"))
+    app.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")
